@@ -1,0 +1,110 @@
+{
+  "home": {
+    "file": "home-prompt.wav",
+    "transcript": "I work across AI, AR and VR, and human-computer interaction, building agents, spatial interfaces, avatars, and haptics. Start with projects, research, experience, or a quick introduction."
+  },
+  "projects": {
+    "file": "projects-question.wav",
+    "transcript": "My projects connect AI, AR and VR, and human-computer interaction with working prototypes and product systems. Start with C-Lab, or continue to research or experience."
+  },
+  "project-0": {
+    "file": "project-clab.wav",
+    "transcript": "I led an AI curation venture where cooperating agents turn research into short magazines in under twenty minutes. Continue to the next project, or browse them all."
+  },
+  "project-1": {
+    "file": "project-glass-tv.wav",
+    "transcript": "I built a shared AR workspace driven by hand tracking, head motion, and spatial interfaces. Continue to the next project, or return to the full list."
+  },
+  "project-2": {
+    "file": "project-sign-language.wav",
+    "transcript": "I turned text into sign language through a real-time 3D avatar, combining accessibility and avatar technology. Continue to the next project, or open my research."
+  },
+  "project-3": {
+    "file": "project-avatar-lip-sync.wav",
+    "transcript": "I synchronized live facial motion, expression, and speech on real-time 3D avatars running on constrained hardware. Continue to the next project, or see all projects."
+  },
+  "project-4": {
+    "file": "project-tactile-substitution.wav",
+    "transcript": "I used full-body vibration to carry visual information through touch. Continue to the final project, or open my research."
+  },
+  "project-5": {
+    "file": "project-motion-effects.wav",
+    "transcript": "I generated motion effects for 4D and VR experiences from sound and images. Start again with the first project, browse them all, or open my research."
+  },
+  "research": {
+    "file": "research-intro.wav",
+    "transcript": "My research explores how motion and touch can make digital media feel physical. You can browse my papers, patents, and awards, or jump to recent projects."
+  },
+  "publications": {
+    "file": "publications-intro.wav",
+    "transcript": "My twelve papers cover haptics, immersive media, and automatic motion effects. Continue with patents, return to the research overview, or see recent projects."
+  },
+  "publication-0": {
+    "file": "paper-01-scene-motion.wav",
+    "transcript": "I built one motion pipeline for fast camera moves, slow camera moves, and sound events. User studies found compelling results. Continue to the next paper or browse them all."
+  },
+  "publication-1": {
+    "file": "paper-02-auto-haptics.wav",
+    "transcript": "I help turn audio-visual content into haptic motion automatically, bringing several authoring methods into one working demo. Continue to the next paper or browse them all."
+  },
+  "publication-2": {
+    "file": "paper-03-merged-motion.wav",
+    "transcript": "I combined camera movement and object movement before sending one coherent command to a motion chair. Continue to the next paper or browse them all."
+  },
+  "publication-3": {
+    "file": "paper-04-tactile-info.wav",
+    "transcript": "I help test how much information one, two, or three full-body vibration steps can carry. More steps expand the pattern space. Continue or browse all papers."
+  },
+  "publication-4": {
+    "file": "paper-05-body-proxy.wav",
+    "transcript": "I compressed many moving body parts into one motion proxy, then turned it into chair movement. User studies found the result compelling. Continue or browse all papers."
+  },
+  "publication-5": {
+    "file": "paper-06-motion-map.wav",
+    "transcript": "I mapped chair motions on two perception axes: smooth to rough and regular to irregular. The map can also generate a chosen feel. Continue or browse all papers."
+  },
+  "publication-6": {
+    "file": "paper-07-texture-ride.wav",
+    "transcript": "I turned a road texture image into fine chair vibrations, then merged them with larger camera motion. Viewers reported more immersion, realism, and harmony. Continue or browse all papers."
+  },
+  "publication-7": {
+    "file": "paper-08-object-motion.wav",
+    "transcript": "I combined an object's 3D translation, rotation, and visible size into one motion proxy for the chair. It outperformed earlier methods. Continue or browse all papers."
+  },
+  "publication-8": {
+    "file": "paper-09-fps-motion.wav",
+    "transcript": "I helped turn FPS camera motion and gunfire into live chair movement. In a user study, the added motion improved the viewing experience. Continue or browse all papers."
+  },
+  "publication-9": {
+    "file": "paper-10-musical-mood.wav",
+    "transcript": "I used machine learning to read a song's mood and restyle a virtual world to match. It conveyed valence better than arousal. Continue or browse all papers."
+  },
+  "publication-10": {
+    "file": "paper-11-4d-synthesis.wav",
+    "transcript": "I helped automate two physical layers for film: chair movement and body vibration. The demo reduced manual authoring while keeping the experience compelling. Continue or browse all papers."
+  },
+  "publication-11": {
+    "file": "paper-12-gesture-office.wav",
+    "transcript": "I explored gesture control and vibration feedback for office interaction. The public source has no abstract, so this page stays within its verified scope. Return or browse all papers."
+  },
+  "patents": {
+    "file": "patents-intro.wav",
+    "transcript": "My five patents cover motion effects, multisensory media, and virtual environments. Continue with publications or awards, or return to the research overview."
+  },
+  "honors": {
+    "file": "honors-intro.wav",
+    "transcript": "These awards recognize my research and product engineering. From here, open the publications, patents, or recent projects."
+  },
+  "experience": {
+    "file": "experience-intro.wav",
+    "transcript": "I started with storage systems and interactive art, then moved into haptics research and product research and development at Samsung. Continue to projects, education and skills, or contact."
+  },
+  "about": {
+    "file": "about-intro.wav",
+    "transcript": "I studied computer science at POSTECH and now work across AI, AR and VR, and human-computer interaction. Continue to experience, research, or contact."
+  },
+  "contact": {
+    "file": "contact-intro.wav",
+    "transcript": "You can reach me on LinkedIn or by email. For more context, open my projects, browse my research, or read a quick introduction."
+  }
+}

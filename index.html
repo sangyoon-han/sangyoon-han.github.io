@@ -1,20 +1,45 @@
----
-layout: default
----
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sangyoon Han is an R&D software engineer building AI, AR/VR and human-computer interaction systems across agents, spatial interfaces, avatars and haptics."
+    />
+    <meta name="theme-color" content="#edf2f0" />
+    <script>
+      (() => {
+        const storageKey = "portfolio-theme";
+        let theme;
 
+        try {
+          const storedTheme = window.localStorage.getItem(storageKey);
+          theme = storedTheme === "light" || storedTheme === "dark"
+            ? storedTheme
+            : undefined;
+        } catch {
+          theme = undefined;
+        }
 
-{% include career-profile.html %}
+        if (!theme) {
+          theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
 
-{% unless site.data.data.sidebar.education %}
-  {% include education.html %}
-{% endunless %}
-
-{% include experiences.html %}
-
-{% include projects.html %}
-
-{% include oss-contributions.html %}
-
-{% include publications.html %}
-
-{% include skills.html %}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", theme === "dark" ? "#121416" : "#edf2f0");
+      })();
+    </script>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Sangyoon Han | R&D Software Engineer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

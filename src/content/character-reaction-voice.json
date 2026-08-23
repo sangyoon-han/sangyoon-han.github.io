@@ -1,0 +1,38 @@
+{
+  "wave": {
+    "file": "reaction-wave.wav",
+    "transcript": "Oh, hey!"
+  },
+  "react-positive": {
+    "file": "reaction-nice-one.wav",
+    "transcript": "Nice one!"
+  },
+  "react-negative": {
+    "file": "reaction-nope.wav",
+    "transcript": "Nope!"
+  },
+  "affirm": {
+    "file": "reaction-exactly.wav",
+    "transcript": "Exactly!"
+  },
+  "celebrate": {
+    "file": "reaction-tiny-victory.wav",
+    "transcript": "Tiny victory!"
+  },
+  "jump": {
+    "file": "reaction-wheee.wav",
+    "transcript": "Wheee!"
+  },
+  "dramatic": {
+    "file": "reaction-oops.wav",
+    "transcript": "Oops!!"
+  },
+  "punch": {
+    "file": "reaction-kapow.wav",
+    "transcript": "Kapow!"
+  },
+  "sit": {
+    "file": "reaction-quick-break.wav",
+    "transcript": "Quick break."
+  }
+}

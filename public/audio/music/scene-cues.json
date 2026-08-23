@@ -1,0 +1,42 @@
+[
+  {
+    "id": "base",
+    "title": "Null Surface",
+    "file": "null-surface.mp3",
+    "role": "Home, About, and Experience",
+    "mimeType": "audio/mpeg",
+    "model": "selected Lyria output",
+    "sourceTake": null,
+    "prompt": null
+  },
+  {
+    "id": "motion",
+    "title": "Null Transit",
+    "file": "null-surface-motion.mp3",
+    "role": "Navigation between scenes",
+    "mimeType": "audio/mpeg",
+    "model": "lyria-3-clip-preview",
+    "sourceTake": "motion-06-spectral-plane",
+    "prompt": "Create a 30-second seamless instrumental background loop\nfor one cue in a coherent music system named Null Surface. The system belongs to\na minimal interactive 3D portfolio with a self-possessed yellow robot.\n\nEvery cue in this system shares the same restrained cyber-minimal identity: a\nsmall stack of low sine and triangle tones, extremely slow spectral-notch\nmovement, muted sub pressure, sparse suspended minor or add9 harmony, and a\nlarge empty upper register. It is cool, sleek, clinical but not sterile, and\nquiet enough for short spoken robot lines. Keep the implied tempo near 78 BPM\nwithout an audible beat. Use soft attacks, long releases, and nearly level\nloudness. The result should feel like another state of the same sound engine,\nnot a separate composition.\n\nDo not use mallets, bells, chimes, plucks, staccato notes, arpeggios, sequencer\npulses, bleeps, clicks, percussion, drums, rhythmic gating, lead melody, vocals,\nspoken words, logo sting, riser, drop, crash, or fade-out. Avoid synthwave, EDM,\ngame-menu music, cyberpunk action-score cliches, and bright high-frequency\ntransients.\n\nUse a cyclic structure. Match the final harmony, spectrum, sub pressure, room,\nand energy to the opening so the seam has no obvious event.\n\nSCENE ROLE\nMOTION STATE. Treat the excerpt as thirty seconds cut\n        from the middle of an endless sound already in progress. Preserve the\n        Null Surface tone family as an almost stationary plane of low sine\n        tones and muted digital air. Keep short-window loudness nearly flat:\n        no breathing cycle, swell, pumping, pulse, accent, gap, intro, outro,\n        build, or drop. The first and last two seconds must carry the same full\n        steady texture as the middle. Suggest motion only through microscopic\n        timbral drift inside the sustained plane."
+  },
+  {
+    "id": "focus",
+    "title": "Null Index",
+    "file": "null-surface-focus.mp3",
+    "role": "Projects and research content",
+    "mimeType": "audio/mpeg",
+    "model": "lyria-3-clip-preview",
+    "sourceTake": null,
+    "prompt": "Create a 30-second seamless instrumental background loop\nfor one cue in a coherent music system named Null Surface. The system belongs to\na minimal interactive 3D portfolio with a self-possessed yellow robot.\n\nEvery cue in this system shares the same restrained cyber-minimal identity: a\nsmall stack of low sine and triangle tones, extremely slow spectral-notch\nmovement, muted sub pressure, sparse suspended minor or add9 harmony, and a\nlarge empty upper register. It is cool, sleek, clinical but not sterile, and\nquiet enough for short spoken robot lines. Keep the implied tempo near 78 BPM\nwithout an audible beat. Use soft attacks, long releases, and nearly level\nloudness. The result should feel like another state of the same sound engine,\nnot a separate composition.\n\nDo not use mallets, bells, chimes, plucks, staccato notes, arpeggios, sequencer\npulses, bleeps, clicks, percussion, drums, rhythmic gating, lead melody, vocals,\nspoken words, logo sting, riser, drop, crash, or fade-out. Avoid synthwave, EDM,\ngame-menu music, cyberpunk action-score cliches, and bright high-frequency\ntransients.\n\nUse a cyclic structure. Match the final harmony, spectrum, sub pressure, room,\nand energy to the opening so the seam has no obvious event.\n\nSCENE ROLE\nFOCUS STATE. Preserve the Null Surface tone family,\n        with slightly drier space, a narrower stereo center, and firmer low-mid\n        definition. Reduce sub movement and keep 500 Hz through 4 kHz especially\n        sparse for speech and reading. A faint continuous band-limited digital\n        grain may sit behind the held tones, but no individual grain may become\n        a click or rhythmic event. Focused, technical, and controlled."
+  },
+  {
+    "id": "end",
+    "title": "Null Resolve",
+    "file": "null-surface-end.mp3",
+    "role": "Contact and closing state",
+    "mimeType": "audio/mpeg",
+    "model": "lyria-3-clip-preview",
+    "sourceTake": "end-02-cold-horizon",
+    "prompt": "Create a 30-second seamless instrumental background loop\nfor one cue in a coherent music system named Null Surface. The system belongs to\na minimal interactive 3D portfolio with a self-possessed yellow robot.\n\nEvery cue in this system shares the same restrained cyber-minimal identity: a\nsmall stack of low sine and triangle tones, extremely slow spectral-notch\nmovement, muted sub pressure, sparse suspended minor or add9 harmony, and a\nlarge empty upper register. It is cool, sleek, clinical but not sterile, and\nquiet enough for short spoken robot lines. Keep the implied tempo near 78 BPM\nwithout an audible beat. Use soft attacks, long releases, and nearly level\nloudness. The result should feel like another state of the same sound engine,\nnot a separate composition.\n\nDo not use mallets, bells, chimes, plucks, staccato notes, arpeggios, sequencer\npulses, bleeps, clicks, percussion, drums, rhythmic gating, lead melody, vocals,\nspoken words, logo sting, riser, drop, crash, or fade-out. Avoid synthwave, EDM,\ngame-menu music, cyberpunk action-score cliches, and bright high-frequency\ntransients.\n\nUse a cyclic structure. Match the final harmony, spectrum, sub pressure, room,\nand energy to the opening so the seam has no obvious event.\n\nSCENE ROLE\nCLOSING STATE. Treat the excerpt as thirty seconds cut\n        from the middle of an endless held state. Preserve the Null Surface\n        tone family as one cool low-mid spectral plane with steady sub pressure\n        and extremely slow stereo-width drift. Keep density and short-window\n        loudness nearly flat. No isolated tone, silence, gap, cadence, flourish,\n        logo, fade, final note, intro, or outro. The first and last two seconds\n        must sound like uninterrupted middle sections."
+  }
+]
