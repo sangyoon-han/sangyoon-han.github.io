@@ -418,7 +418,7 @@ describe("App", () => {
     expect(
       await screen.findByRole("heading", {
         level: 2,
-        name: "From an open question to a short magazine",
+        name: /AI curation that shows you why\sto\swatch/,
       }),
     ).toBeInTheDocument();
     expect(
@@ -426,12 +426,22 @@ describe("App", () => {
     ).toHaveClass("explainer-page__canonical-title");
     expect(
       screen.getByText(
-        /multi-agent pipeline researches a topic, checks sources, plans a story/,
+        /generates visual narratives for AI TV/i,
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: "Multi-agent editorial pipeline" }),
+      screen.getByRole("img", { name: "Multi-agent production pipeline" }),
     ).toBeInTheDocument();
+    for (const chapter of [
+      "Agents write, edit and stage, then check each other's work",
+      "Find scenes by meaning, match content by interest",
+      "One technology, from film to sports and art",
+    ]) {
+      expect(screen.getByRole("heading", { name: chapter })).toBeInTheDocument();
+    }
+    expect(
+      screen.getByText("Pieces made for the same cost").closest("figure"),
+    ).toHaveTextContent("1,000");
     expect(window.location.hash).toBe("#projects/0");
   });
 

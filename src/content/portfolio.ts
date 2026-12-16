@@ -70,7 +70,7 @@ export type ProjectItem = {
 };
 
 export const projectSceneTitles = [
-  "AI MAGAZINE",
+  "AI CURATION",
   "AR GLASSES",
   "SIGN AVATAR",
   "AR AVATAR",
@@ -83,16 +83,18 @@ export const projects: ProjectItem[] = [
     title: "Technical Lead, C-Lab Internal Venture",
     period: "2026.01 - Present",
     summary:
-      "Co-founded an AI curation venture for TV and led product strategy, UX, architecture and MVP delivery. Its multi-agent pipeline turns research into TV-ready short-form magazines in under 20 minutes.",
+      "Co-founded an AI curation venture for TV and led product strategy, UX, architecture and MVP delivery. Its multi-agent pipeline turns films, sports and art into visual narratives for TV in about 3 minutes each.",
     highlights: [
       "Co-founded the internal venture with executive sponsorship after a year-long SW Challenge project.",
-      "Led product strategy, UX design, technical architecture and end-to-end MVP development for short-form TV magazines across sports, art and entertainment.",
+      "Led product strategy, UX design, technical architecture and end-to-end MVP development for TV visual narratives across film, sports and art.",
       "Built sequential and parallel agent workflows for research, selection, narrative planning, scriptwriting, visual composition, voiceover, subtitles and automated evaluation.",
-      "Combined RAG, tool calling, memory, planning and iterative QA so agents could evaluate and refine content before publication.",
+      "Combined RAG, tool calling, memory, planning and iterative QA in a 13-step pipeline where agents verify each other's output and remove unsupported claims before publication.",
+      "Embedded video, images and text as small units of meaning to find scenes and facts for a story, and turned behavior logs into natural-language interests for personalized content.",
       "Integrated first-party and OTT data with autoplay, interactive navigation and contextual calls to action in the TV experience.",
-      "Reduced generation time to under 20 minutes per magazine at an estimated cost of about KRW 2,000. The MVP is under business feasibility and commercialization review.",
+      "Extended the same technology to film curation and match-ups, sports briefings and magazines, art collection introductions, an AI docent gallery and story albums.",
+      "Reduced generation from up to 20 minutes and about KRW 2,000 per piece in the early MVP to about 3 minutes and KRW 500. Commercialization is under review.",
     ],
-    tools: "Gemini / LangGraph / Python / Tizen",
+    tools: "Gemini / LangGraph / Vector search / Python / Tizen",
   },
   {
     title: "SW Challenge: AR/AI Glass and TV Interaction",

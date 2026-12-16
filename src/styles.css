@@ -1007,6 +1007,7 @@ a {
 }
 
 .explainer-visual figcaption,
+.explainer-yield figcaption,
 .explainer-question > span,
 .explainer-method > span,
 .explainer-result > span {
@@ -1233,6 +1234,59 @@ a {
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1.55;
+}
+
+.explainer-yield {
+  margin: 0;
+  padding-bottom: 1.2rem;
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+.explainer-yield ol {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.explainer-yield li {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.35rem 0.7rem;
+}
+
+.explainer-yield strong,
+.explainer-yield em {
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+.explainer-yield small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.explainer-yield em {
+  font-variant-numeric: tabular-nums;
+}
+
+.explainer-yield svg {
+  display: block;
+  width: 100%;
+  grid-column: 1 / -1;
+  fill: color-mix(in srgb, var(--soft) 72%, transparent);
+}
+
+.explainer-yield li:last-child em {
+  color: var(--accent-strong);
+}
+
+.explainer-yield li:last-child svg {
+  fill: var(--accent);
 }
 
 .explainer-page__lower {
@@ -2389,6 +2443,20 @@ a {
   .explainer-visual__node {
     min-height: 4.25rem;
     padding-inline: 0.55rem;
+  }
+
+  .explainer-visual__nodes:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.7rem;
+  }
+
+  .explainer-visual__nodes:has(> :nth-child(4):last-child) > :nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .explainer-visual__nodes--pipeline:has(> :nth-child(4):last-child) > :nth-child(2)::after {
+    display: none;
   }
 
   .explainer-visual__node strong {

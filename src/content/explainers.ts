@@ -15,6 +15,18 @@ export type ExplainerVisual = {
   axes?: [string, string];
 };
 
+export type ExplainerChapter = {
+  label: string;
+  title: string;
+  body: string;
+};
+
+export type ExplainerYield = {
+  label: string;
+  unit: string;
+  rows: Array<{ name: string; detail: string; count: number }>;
+};
+
 export type ExplainerPage = {
   kicker: string;
   plainTitle: string;
@@ -24,34 +36,67 @@ export type ExplainerPage = {
   method: string[];
   outcome: string;
   visual: ExplainerVisual;
+  chapters?: ExplainerChapter[];
+  yield?: ExplainerYield;
   sourceNote?: string;
 };
 
 const projectExplainersEn: ExplainerPage[] = [
   {
     kicker: "AI product system",
-    plainTitle: "From an open question to a short magazine",
+    plainTitle: "AI curation that shows you why\u00a0to\u00a0watch",
     summary:
-      "A multi-agent pipeline researches a topic, checks sources, plans a story, and assembles a TV-ready issue in under 20 minutes.",
-    question: "How can a small team publish useful, timely stories without building every issue by hand?",
+      "A system that generates visual narratives for AI TV. It picks content that fits a viewer's interests, then adds storytelling and dynamic staging so the viewer can understand it and get drawn in.",
+    question: "Can a title and a synopsis convey what makes a film worth watching?",
     answer:
-      "Split the editorial job into agents with clear roles, then add shared memory and review steps so each output can be checked before publication.",
+      "Ask for a large-scale action film and a typical recommendation screen answers with titles and synopses. A visual narrative links the same films into one story built around the viewer's interest, and edits the scenes to match it.",
     method: [
-      "Research and rank source material",
-      "Plan the narrative, script, visuals, voice and subtitles",
-      "Run automated checks and revise weak parts",
+      "Read the viewer's interest from a request or from behavior such as likes",
+      "Find matching scenes and facts, and write them into one story",
+      "Edit the scenes, voice and subtitles that pass review into a TV screen",
     ],
     outcome:
-      "The MVP produces one magazine in under 20 minutes at an estimated cost of about KRW 2,000, and is under business review.",
+      "The early MVP took up to 20 minutes and about KRW 2,000 per piece. The final pipeline takes about 3 minutes and KRW 500. Commercialization is under review.",
     visual: {
       kind: "pipeline",
-      label: "Multi-agent editorial pipeline",
+      label: "Multi-agent production pipeline",
       nodes: [
-        { title: "01 / Brief", detail: "Topic + audience" },
-        { title: "02 / Agent desk", detail: "Research · write · check" },
-        { title: "03 / Issue", detail: "Voice · visual · subtitle", value: "≤ 20 min" },
+        { title: "Plan", detail: "Topic + titles" },
+        { title: "Research", detail: "Facts + scenes" },
+        { title: "Produce", detail: "Script · edit · staging" },
+        { title: "Review", detail: "Evidence check" },
       ],
     },
+    chapters: [
+      {
+        label: "Agents",
+        title: "Agents write, edit and stage, then check each other's work",
+        body:
+          "The pipeline goes beyond text: it cuts video to the story and stages the screen around it. Planning, research, production and review belong to different agents, which verify each other's work to filter out hallucinations. In one real run, the writer agent said a space station in a film was \"launched to the ground.\" The reviewer found no evidence for that in the source scene, and the line was corrected before it passed. Thirteen steps run as one pipeline, so quality holds as volume grows.",
+      },
+      {
+        label: "Vectors",
+        title: "Find scenes by meaning, match content by interest",
+        body:
+          "Video, images and text are split into small units of meaning and embedded as vectors, so the right scene or fact can be found quickly in a very large catalog. Behavior logs such as likes are turned into interests written in natural language, then embedded in the same way to produce personalized content.",
+      },
+      {
+        label: "Formats",
+        title: "One technology, from film to sports and art",
+        body:
+          "The same approach produced film curations, a match-up that compares two films scene by scene, sports briefings, issue pages and magazines, animated introductions to art collections, a virtual gallery with an AI docent, and story albums made from personal photos.",
+      },
+    ],
+    yield: {
+      label: "Pieces made for the same cost",
+      unit: "",
+      rows: [
+        { name: "By hand", detail: "8 hours · KRW 500,000 each", count: 1 },
+        { name: "Conversational AI", detail: "1 hour · KRW 50,000 each", count: 10 },
+        { name: "Our pipeline", detail: "3 minutes · KRW 500 each", count: 1000 },
+      ],
+    },
+    sourceNote: "Time and cost are the team's estimates from the final C-Lab presentation.",
   },
   {
     kicker: "Spatial interaction",
@@ -427,11 +472,45 @@ const publicationExplainersEn: ExplainerPage[] = [
   },
 ];
 
+const clabDetailKo: Pick<ExplainerPage, "chapters" | "yield" | "sourceNote"> = {
+  chapters: [
+    {
+      label: "Agents",
+      title: "서로 검증하는 에이전트가 글, 편집, 연출까지 맡습니다",
+      body:
+        "텍스트 생성에 그치지 않고 스토리에 맞게 영상을 편집하고 화면을 동적으로 연출합니다. 기획, 조사, 제작, 검수를 나눠 맡은 에이전트가 서로의 결과를 확인해 할루시네이션을 걸러냅니다. 실제 제작에서는 영화 속 우주정거장을 ‘지상으로 출격시킨다’고 쓴 문장을 검수 에이전트가 근거 없는 표현으로 판정했고, ‘동원한다’로 고친 뒤에야 통과시켰습니다. 이 과정을 13단계 파이프라인 하나로 엮어 품질을 지키면서 대량으로 만듭니다.",
+    },
+    {
+      label: "Vectors",
+      title: "의미로 장면을 찾고, 관심사로 콘텐츠를 맞춥니다",
+      body:
+        "영상, 이미지, 텍스트를 작은 의미 단위로 나눠 벡터화해, 방대한 콘텐츠에서 이야기에 맞는 장면과 정보를 빠르게 찾아 엮습니다. 좋아요 같은 행동 로그에서는 관심사를 자연어로 유추하고, 이를 다시 벡터화해 취향에 맞는 콘텐츠를 만듭니다.",
+    },
+    {
+      label: "Formats",
+      title: "같은 기술로 영화에서 스포츠와 미술까지 넓혔습니다",
+      body:
+        "영화 큐레이션, 두 영화를 장면으로 비교하는 무비 매치, 스포츠 브리핑과 이슈, 매거진, 움직이는 화면으로 소개하는 미술 컬렉션, AI 도슨트가 해설하는 가상 전시실, 개인 사진으로 만드는 스토리형 앨범을 만들었습니다.",
+    },
+  ],
+  yield: {
+    label: "같은 비용으로 만드는 콘텐츠",
+    unit: "편",
+    rows: [
+      { name: "사람이 직접", detail: "한 편 8시간 · 500,000원", count: 1 },
+      { name: "대화형 AI", detail: "한 편 1시간 · 50,000원", count: 10 },
+      { name: "이 파이프라인", detail: "한 편 3분 · 500원", count: 1000 },
+    ],
+  },
+  sourceNote: "시간과 비용은 C-Lab 최종 발표 자료의 팀 추정치입니다.",
+};
+
 const projectExplainersKo: ExplainerPage[] = projectExplainersEn.map((item, index) => ({
   ...item,
+  ...(index === 0 ? clabDetailKo : {}),
   kicker: ["AI 제품 시스템", "공간 인터랙션", "접근성 미디어", "실시간 아바타", "HCI 연구", "햅틱 자동 저작"][index],
   plainTitle: [
-    "질문 하나를 짧은 매거진으로 만드는 과정",
+    "볼 이유를 이야기로 보여주는 AI\u00a0큐레이션",
     "글래스와 대형 화면을 하나의 공간처럼 연결하기",
     "텍스트를 수어 아바타로 바꾸기",
     "얼굴과 목소리로 하나의 3D 아바타 구동하기",
@@ -439,7 +518,7 @@ const projectExplainersKo: ExplainerPage[] = projectExplainersEn.map((item, inde
     "영상을 느낄 수 있는 움직임으로 바꾸기",
   ][index],
   summary: [
-    "멀티 에이전트 파이프라인이 주제를 조사하고 출처를 확인한 뒤 이야기, 화면, 음성과 자막을 구성해 20분 안에 매거진을 만듭니다.",
+    "AI TV를 위한 비주얼 내러티브 생성 솔루션입니다. 관심에 맞는 콘텐츠를 골라 스토리텔링과 동적인 화면 연출을 더해, 사용자의 이해와 몰입을 돕습니다.",
     "핸드 트래킹, 머리 움직임과 공간 UI를 결합해 AR 글래스와 TV가 하나의 연결된 작업 공간처럼 동작합니다.",
     "네이티브 TV 앱이 텍스트를 수어 사전과 연결하고 해당 3D 아바타 애니메이션을 순서대로 재생합니다.",
     "카메라 랜드마크로 아바타를 맞추고 음성의 음소로 입 모양을 선택해 제한된 하드웨어에서도 표정과 발화를 동기화합니다.",
@@ -447,7 +526,7 @@ const projectExplainersKo: ExplainerPage[] = projectExplainersEn.map((item, inde
     "카메라, 객체, 소리와 표면 질감을 분석해 모션 플랫폼과 VR에서 재생할 움직임 명령으로 바꿉니다.",
   ][index],
   question: [
-    "매번 사람이 전 과정을 만들지 않고도 작고 빠른 팀이 유용한 콘텐츠를 발행할 수 있을까요?",
+    "제목과 줄거리만으로 작품의 매력을 전할 수 있을까요?",
     "머리와 손이 입력 장치가 될 때 콘텐츠를 어떻게 가리키고 선택하며 이동할까요?",
     "문장마다 통역 영상을 새로 촬영하지 않고 TV 서비스에 수어 안내를 넣을 수 있을까요?",
     "고성능 PC 없이 3D 아바타가 실시간 사람을 따라 하고 말하게 만들 수 있을까요?",
@@ -455,7 +534,7 @@ const projectExplainersKo: ExplainerPage[] = projectExplainersEn.map((item, inde
     "물리 효과를 장면마다 수동으로 만드는 대신 미디어 자체에서 자동 생성할 수 있을까요?",
   ][index],
   answer: [
-    "편집 업무를 역할별 에이전트로 나누고 공유 메모리와 검토 단계를 넣어 발행 전 결과를 확인합니다.",
+    "‘스케일 큰 액션 영화 추천해 줘’라는 요청에 기존 추천 화면은 제목과 줄거리로 답합니다. 비주얼 내러티브는 같은 영화들을 관심사에 맞는 이야기 하나로 엮고, 그 이야기에 맞춰 장면을 편집해 보여줍니다.",
     "불안정한 센서 신호를 안정된 상태로 바꾸고, 두 화면에서 같은 의미를 갖는 시각 피드백을 제공합니다.",
     "재사용 가능한 수어 사전에서 문장을 조합하고 선택한 아바타 클립을 앱에서 바로 렌더링합니다.",
     "얼굴 랜드마크는 자세와 표정을, 음소-비짐 매핑은 입 모양을 담당하게 해 신호를 가볍게 유지합니다.",
@@ -463,7 +542,7 @@ const projectExplainersKo: ExplainerPage[] = projectExplainersEn.map((item, inde
     "장면에서 중요한 움직임 신호를 추출하고 사람이 느끼는 방식을 모델링한 뒤 장치 한계 안에서 재생합니다.",
   ][index],
   method: [
-    ["자료를 조사하고 출처의 우선순위를 정합니다", "이야기, 대본, 화면, 음성과 자막을 구성합니다", "자동 검토 후 약한 부분을 다시 만듭니다"],
+    ["요청이나 좋아요 같은 행동에서 관심사를 읽습니다", "의미가 맞는 장면과 정보를 찾아 이야기로 엮습니다", "검수를 통과한 장면, 음성, 자막을 TV 화면으로 연출합니다"],
     ["카메라로 손을, IMU로 머리 움직임을 읽습니다", "필터와 상태 머신으로 제스처를 구분합니다", "3D 내비게이션과 포인터에 연결합니다"],
     ["텍스트를 지원되는 수어 단위로 나눕니다", "각 단위를 3D 애니메이션과 연결합니다", "클립을 순서대로 실시간 재생합니다"],
     ["실시간 영상에서 얼굴 랜드마크를 찾습니다", "AR 마스크 또는 전신 아바타를 정렬합니다", "음소를 시간에 맞는 입 모양으로 바꿉니다"],
@@ -471,7 +550,7 @@ const projectExplainersKo: ExplainerPage[] = projectExplainersEn.map((item, inde
     ["카메라, 객체, 소리와 질감 단서를 읽습니다", "물리 또는 지각 모션 후보를 만듭니다", "대상 플랫폼에 맞게 병합하고 제한합니다"],
   ][index],
   outcome: [
-    "MVP는 약 2,000원의 예상 비용으로 한 편을 20분 안에 만들며, 현재 사업성과 상용화를 검토하고 있습니다.",
+    "초기 MVP에서 20분 이내, 약 2,000원이던 한 편의 제작을 약 3분, 약 500원으로 줄였습니다. 현재 상용화를 검토하고 있습니다.",
     "3인 팀이 Unity와 Tizen으로 연결형 프로토타입을 만들었고, 이후 C-Lab 사내벤처로 이어졌습니다.",
     "네이티브 Tizen 앱 안에서 실시간 3D 아바타로 텍스트-수어 재생이 가능함을 확인했습니다.",
     "립싱크 경로는 90% 이상의 정확도를 달성했고 두 아바타 모드를 TV 소프트웨어에 통합했습니다.",

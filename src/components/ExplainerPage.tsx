@@ -1,6 +1,10 @@
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
-import type { ExplainerPage as ExplainerPageContent, ExplainerVisual } from "../content/explainers";
+import type {
+  ExplainerPage as ExplainerPageContent,
+  ExplainerVisual,
+  ExplainerYield,
+} from "../content/explainers";
 
 type ExplainerPageProps = {
   title: string;
@@ -66,6 +70,36 @@ function ExplainerVisualGraphic({ visual }: { visual: ExplainerVisual }) {
   );
 }
 
+const YIELD_COLUMNS = 100;
+
+// One square is one piece, drawn at the same size in every row.
+function YieldGraphic({ content }: { content: ExplainerYield }) {
+  return (
+    <figure className="explainer-yield">
+      <figcaption>{content.label}</figcaption>
+      <ol>
+        {content.rows.map((row) => {
+          const lines = Math.ceil(row.count / YIELD_COLUMNS);
+          return (
+            <li key={row.name}>
+              <strong>{row.name}</strong>
+              <small>{row.detail}</small>
+              <em>{row.count.toLocaleString("en-US")}{content.unit}</em>
+              <svg viewBox={`0 0 ${YIELD_COLUMNS} ${lines}`} aria-hidden="true">
+                <path
+                  d={Array.from({ length: row.count }, (_, index) =>
+                    `M${index % YIELD_COLUMNS} ${Math.floor(index / YIELD_COLUMNS)}h.72v.72h-.72z`,
+                  ).join("")}
+                />
+              </svg>
+            </li>
+          );
+        })}
+      </ol>
+    </figure>
+  );
+}
+
 export function ExplainerPage({
   title,
   meta,
@@ -106,6 +140,18 @@ export function ExplainerPage({
           <p>{content.answer}</p>
         </div>
       </section>
+
+      {content.chapters?.map((chapter) => (
+        <section className="explainer-question" key={chapter.label}>
+          <span>{chapter.label}</span>
+          <div>
+            <h3>{chapter.title}</h3>
+            <p>{chapter.body}</p>
+          </div>
+        </section>
+      ))}
+
+      {content.yield && <YieldGraphic content={content.yield} />}
 
       <div className="explainer-page__lower">
         <section className="explainer-method">

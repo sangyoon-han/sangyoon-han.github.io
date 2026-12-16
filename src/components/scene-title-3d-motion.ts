@@ -5,7 +5,7 @@ export const SCENE_TITLE_DEPTH = -0.88;
 export const SCENE_TITLE_TURN_RADIANS = 0.2;
 
 const TITLE_SIZE_BY_NAME: Record<string, number> = {
-  "AI MAGAZINE": 0.4,
+  "AI CURATION": 0.4,
   "AR AVATAR": 0.46,
   "AR GLASSES": 0.43,
   About: 0.65,
